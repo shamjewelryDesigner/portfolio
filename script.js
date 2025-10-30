@@ -1,3 +1,8 @@
+/*
+  ملف JAVASCRIPT مُبسط
+  تم إزالة أكواد الأنيميشن (GSAP) التي تسبب توقف السكريبت
+  يحتوي فقط على الأكواد الأساسية
+*/
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -66,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- 4. (The Fix) Portfolio Tabs (Services Page) ---
+    // هذا هو الكود المسؤول عن تبديل المحتوى
     const tabContainer = document.querySelector('.portfolio-tabs');
     if (tabContainer) {
         
@@ -76,11 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const clickedButton = e.target.closest('.tab-btn');
             if (!clickedButton) return;
 
-            
+            // 1. إخفاء كل المحتويات وإلغاء تنشيط كل الأزرار
             tabButtons.forEach(btn => btn.classList.remove('active'));
             portfolioContents.forEach(content => content.classList.remove('active'));
 
-           
+            // 2. تنشيط الزر المضغوط والمحتوى الخاص به
             clickedButton.classList.add('active');
             const tabId = clickedButton.getAttribute('data-tab');
             const activeContent = document.getElementById(tabId);
@@ -91,4 +97,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-});
+}); // <-- نهاية السكريبت
